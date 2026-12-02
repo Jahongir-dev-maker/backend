@@ -49,3 +49,9 @@ def list_oshxonalar():
         return conn.execute(
             "SELECT id, name FROM oshxonalar ORDER BY id"
         ).fetchall()        
+@app.get("/menyular")
+def list_menyular():
+    with get_conn() as conn:
+        return conn.execute(
+            "SELECT id, oshxona, name FROM menyular ORDER BY id"
+        ).fetchall()      
