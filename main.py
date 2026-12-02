@@ -55,3 +55,10 @@ def list_menyular():
         return conn.execute(
             "SELECT id, oshxona, name FROM menyular ORDER BY id"
         ).fetchall()      
+@app.get("/menyular/search")
+def find_menyular(oshxona: str):
+    with get_conn() as conn:
+        return conn.execute(
+            "SELECT id, oshxona, name FROM menyular WHERE lower(oshxona) = lower(%s)",
+            (oshxona,),
+        ).fetchall()        
